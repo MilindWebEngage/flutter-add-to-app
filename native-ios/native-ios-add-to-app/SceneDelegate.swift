@@ -1,6 +1,6 @@
 //
 //  SceneDelegate.swift
-//  Add-To-APP
+//  native-ios-add-to-app
 //
 //  Created by Milind Keni on 03/11/25.
 //

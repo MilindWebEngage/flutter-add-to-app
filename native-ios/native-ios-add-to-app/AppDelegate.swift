@@ -5,10 +5,10 @@
 //  Created by Milind Keni on 03/11/25.
 //
 import Flutter
-// The following library connects plugins with iOS platform code to this app.
 import FlutterPluginRegistrant
 
 import UIKit
+import WebEngage
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -16,9 +16,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     lazy var flutterEngine = FlutterEngine(name: "my flutter engine")
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        
+        
         flutterEngine.run();
             // Connects plugins with iOS platform code to this app.
             GeneratedPluginRegistrant.register(with: self.flutterEngine);
+        
+        WebEngage.sharedInstance().application(application, didFinishLaunchingWithOptions: launchOptions,notificationDelegate: self)
+        
         return true
     }
 
@@ -39,3 +44,27 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 }
 
+
+extension AppDelegate: WEGAppDelegate {
+  
+}
+
+extension AppDelegate: WEGInAppNotificationProtocol {
+
+    func notificationPrepared(_ inAppNotificationData: [String : Any]!, shouldStop stopRendering: UnsafeMutablePointer<ObjCBool>!) -> [AnyHashable : Any]!{
+        print("notificationPrepared")
+        return inAppNotificationData
+    }
+
+    func notificationShown(_ inAppNotificationData: [String : Any]!){
+        print("notificationShown")
+    }
+
+    func notification(_ inAppNotificationData: [String : Any]!, clickedWithAction actionId: String!){
+        print("notification click")
+    }
+
+    func notificationDismissed(_ inAppNotificationData: [String : Any]!){
+        print("notificationDismissed")
+    }
+}
